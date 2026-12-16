@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "List the primes in increasing order as $p_0=2<p_1=3<p_2=5<\\cdots$, and set $d_n=p_{n+1}-p_n$ for each integer $n\\ge 0$.",
+      "id": "prime_gaps",
+      "lean_fragment": "let gap : ℕ → ℕ := fun n =>\n    Nat.nth Nat.Prime (n + 1) - Nat.nth Nat.Prime n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cutoff $n<x$ applies to the starting index of the run.",
+      "id": "starting_index",
+      "lean_fragment": "∀ n : ℕ, (n : ℝ) < x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "some nonnegative integer $n<x$ starts a run of $H$ pairwise distinct gaps $d_n,d_{n+1},\\ldots,d_{n+H-1}$. A run of length zero is empty.",
+      "id": "consecutive_distinct_run",
+      "lean_fragment": "∀ H : ℕ, Set.InjOn gap (Set.Ico n (n + H)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each real $x>1$, let $h(x)$ be the largest nonnegative integer $H$ for which some nonnegative integer $n<x$ starts a run of $H$ pairwise distinct gaps $d_n,d_{n+1},\\ldots,d_{n+H-1}$.",
+      "id": "longest_run",
+      "lean_fragment": "∀ n : ℕ, (n : ℝ) < x →\n          ∀ H : ℕ, Set.InjOn gap (Set.Ico n (n + H)) →\n            (H : ℝ) ≤ ε * Real.log x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does\n$$\n\\lim_{x\\to+\\infty}\\frac{h(x)}{\\log x}=0\n$$\nhold? Equivalently, does every $\\varepsilon>0$ admit a real $X>1$ such that $0\\le h(x)/\\log x<\\varepsilon$ for every real $x\\ge X$?",
+      "id": "sublogarithmic_limit",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n    Filter.Eventually\n      (fun x : ℝ =>\n        ∀ n : ℕ, (n : ℝ) < x →\n          ∀ H : ℕ, Set.InjOn gap (Set.Ico n (n + H)) →\n            (H : ℝ) ≤ ε * Real.log x)\n      Filter.atTop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b0c944cf597844072f99d6c18ca39cde76729d13",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target gives an arbitrarily small positive multiple of the logarithm as an eventual upper bound for all admissible runs. A proof would establish the limit. A disproof would give arbitrarily large cutoffs admitting a run longer than a fixed positive multiple of the logarithm.",
+      "credit": "Paul Erdős posed the limit question in equation (12) of his 1985 paper. Thomas F. Bloom indexes it as part of Erdős Problem 852. The Formal Conjectures authors express the limit as a bound on every admissible run. Przemek Chojecki proved a logarithmic-power lower bound for the companion question.",
+      "motivation": "The longest segment of pairwise distinct consecutive prime gaps records how long the gaps can avoid repeating when the starting index is below a given cutoff. Erdős asked whether that length becomes negligible compared with the logarithm of the cutoff.",
+      "statement": "List the primes in increasing order as $p_0=2<p_1=3<p_2=5<\\cdots$, and set $d_n=p_{n+1}-p_n$ for each integer $n\\ge 0$. For each real $x>1$, let $h(x)$ be the largest nonnegative integer $H$ for which some nonnegative integer $n<x$ starts a run of $H$ pairwise distinct gaps $d_n,d_{n+1},\\ldots,d_{n+H-1}$. A run of length zero is empty.\n\nDoes\n$$\n\\lim_{x\\to+\\infty}\\frac{h(x)}{\\log x}=0\n$$\nhold? Equivalently, does every $\\varepsilon>0$ admit a real $X>1$ such that $0\\le h(x)/\\log x<\\varepsilon$ for every real $x\\ge X$?",
+      "title": "Is the longest run of pairwise distinct consecutive prime gaps sublogarithmic?"
+    },
+    "zh": {
+      "contribution": "Lean 目标要求截断值充分大时，每个合格间隙段的长度都可由对数的任意小正倍数控制。证明会确立该极限，否证会给出任意大的截断值，使某段的长度超过对数的一个固定正倍数。",
+      "credit": "保罗·埃尔德什在 1985 年论文的式 (12) 提出这个极限问题。Thomas F. Bloom 将其收录在埃尔德什第 852 题中。Formal Conjectures 作者把极限写成对每个合格间隙段的上界。Przemek Chojecki 为相邻子问证明了对数幂下界。",
+      "motivation": "给定起点下标的截断值，最长的两两不同连续素数间隙段衡量了间隙能连续多久不重复。埃尔德什问，随着截断值增大，这个最长长度与截断值的对数之比是否趋于零。",
+      "statement": "将素数按从小到大的顺序记为 $p_0=2<p_1=3<p_2=5<\\cdots$，对每个整数 $n\\ge 0$ 定义间隙 $d_n=p_{n+1}-p_n$。对每个实数 $x>1$，定义 $h(x)$ 为最大的非负整数 $H$，使得对某个非负整数 $n<x$，连续 $H$ 项间隙 $d_n,d_{n+1},\\ldots,d_{n+H-1}$ 两两不同。长度为零时取空段。\n\n是否有\n$$\n\\lim_{x\\to+\\infty}\\frac{h(x)}{\\log x}=0\n$$\n成立？等价地，是否对每个 $\\varepsilon>0$ 都存在实数 $X>1$，使得每个实数 $x\\ge X$ 均满足 $0\\le h(x)/\\log x<\\varepsilon$？",
+      "title": "两两不同的连续素数间隙最长段是否以次对数速度增长？"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-031737-9C3A-DistinctPrimeGapRunsAreSublogarithmic",
+  "review_scope": {
+    "boundary_cases": "长度零和一分别给出空区间和单元素区间。起点等于整数截断时被排除。实数阈值可提高到 2 以保证对数严格为正。",
+    "correspondence": {
+      "conclusion": "对每个正实数 ε，所有足够大的实数 x 下的合格段均有 H≤ε log x。取 ε 的一半恢复题面比值的严格上界。",
+      "correspondence": "对固定 x，有界非空的合格长度集达到最大值。最大长度的上界等价于对所有合格段的统一上界。因 log x 最终为正，这些界刻画式 (12)。",
+      "definitions": "按升序从 p₀=2 枚举素数。Nat.nth Nat.Prime 定义相邻差，Set.Ico 指定连续 H 个下标，Set.InjOn 保证其间隙两两不同。",
+      "hypotheses": "n 与 H 为自然数，n 的实数值须严格小于实数截断 x。H 为正时允许末项下标超出截断，H 为零时取空段。",
+      "reviewer": "site-review-TFPFCQzCgxKBV6ERDzRRQony85Xk2PqFJPlKr5fO1F8",
+      "scope": "登记式 (12) 所问的次对数上界。Chojecki 定理 1 给出的对数幂下界回答原文同段中的幂次下界问题。",
+      "source_statement": "Paul Erdős 1985 年论文第 5 节印刷第 79 页的式 (12) 问最长两两互异的连续素数间隙段长度除以 log x 是否趋零。第 80 页首段继续谈及式 (12)。"
+    },
+    "dependencies": "冻结文件导入 Mathlib，使用素数的升序枚举、半开区间上的单射、实数 atTop 与自然对数。最大值存在性的数学核对用素数定理。固定上游第二部分提供另一份同形陈述。",
+    "domains": "素数、间隙、起点与段长用自然数。渐近参数、正误差容限和乘法上界用实数，段长经自然数到实数的强制转换后比较。",
+    "nonvacuity": "x>1 时，n=0 至少提供首段。固定起点的 H 个互异正间隙之和至少为 H(H+1)/2，而素数定理给出 p_{n+H}−p_n=O(H log H)。每个起点的合格长度有限，起点也有限，因此最大值存在且可达到。",
+    "preparer": "site-publication-b0c944cf597844072f99d6c18ca39cde76729d13",
+    "reviewer": "site-review-TFPFCQzCgxKBV6ERDzRRQony85Xk2PqFJPlKr5fO1F8",
+    "source_sha256": "f3ff99f09e7e35db541b5467e971ffa7bca058af828404a6546fc239a09b75e3",
+    "target_digest": "57167a7ec4a3017e3da77dc2c96a272af40fd5d5595616822701e7248272dc01"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section 5, printed pp. 79–80, equation (12) and its surrounding paragraph",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the sublogarithmic limit question. Thomas F. Bloom indexed the two asymptotic questions together as Erdős Problem 852. The Formal Conjectures authors stated the limit in terms of a uniform bound over admissible runs. Przemek Chojecki gave a power-of-logarithm lower bound for the separate lower-bound question.",
+    "revision": "b0c944cf597844072f99d6c18ca39cde76729d13",
+    "sha256": "f3ff99f09e7e35db541b5467e971ffa7bca058af828404a6546fc239a09b75e3"
+  },
+  "source_digest": "f3ff99f09e7e35db541b5467e971ffa7bca058af828404a6546fc239a09b75e3",
+  "sources": {
+    "README.md": {
+      "sha256": "f3ff99f09e7e35db541b5467e971ffa7bca058af828404a6546fc239a09b75e3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def wishpool_target_prop : Prop :=\n  let gap : ℕ → ℕ := fun n =>\n    Nat.nth Nat.Prime (n + 1) - Nat.nth Nat.Prime n\n  ∀ ε : ℝ, 0 < ε →\n    Filter.Eventually\n      (fun x : ℝ =>\n        ∀ n : ℕ, (n : ℝ) < x →\n          ∀ H : ℕ, Set.InjOn gap (Set.Ico n (n + H)) →\n            (H : ℝ) ≤ ε * Real.log x)\n      Filter.atTop\n",
+    "state": "preparing",
+    "target_digest": "57167a7ec4a3017e3da77dc2c96a272af40fd5d5595616822701e7248272dc01"
+  },
+  "target_id": "proposition"
+}
