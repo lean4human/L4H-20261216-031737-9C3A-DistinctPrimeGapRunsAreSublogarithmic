@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-031737-9C3A-DistinctPrimeGapRunsAreSublogarithmic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "57167a7ec4a3017e3da77dc2c96a272af40fd5d5595616822701e7248272dc01",
+      "source": {
+        "revision": "3033c23eeaad84a5cde72d5897e7f191921c688e",
+        "path": "README.md",
+        "sha256": "11f751eecbab2519fccfc3754e06906e7017b588b36566c5b054e2b284bd7128",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 5, printed pp. 79–80, equation (12) and its surrounding paragraph",
+        "prior_credit": "Paul Erdős posed the sublogarithmic limit question. Thomas F. Bloom indexed the two asymptotic questions together as Erdős Problem 852. The Formal Conjectures authors stated the limit in terms of a uniform bound over admissible runs. Przemek Chojecki gave a power-of-logarithm lower bound for the separate lower-bound question."
+      },
+      "reading": {
+        "en": {
+          "statement": "List the primes in increasing order as $p_0=2<p_1=3<p_2=5<\\cdots$, and set $d_n=p_{n+1}-p_n$ for each integer $n\\ge 0$. For each real $x>1$, let $h(x)$ be the largest nonnegative integer $H$ for which some nonnegative integer $n<x$ starts a run of $H$ pairwise distinct gaps $d_n,d_{n+1},\\ldots,d_{n+H-1}$. A run of length zero is empty.\n\nDoes\n$$\n\\lim_{x\\to+\\infty}\\frac{h(x)}{\\log x}=0\n$$\nhold? Equivalently, does every $\\varepsilon>0$ admit a real $X>1$ such that $0\\le h(x)/\\log x<\\varepsilon$ for every real $x\\ge X$?",
+          "title": "Is the longest run of pairwise distinct consecutive prime gaps sublogarithmic?",
+          "value": "The proposition expresses Erdős’s exact limit as a uniform upper bound on all admissible runs. A proof settles the limit, and a disproof supplies arbitrarily large cutoffs with runs of length at least a fixed positive multiple of the logarithm."
+        },
+        "zh": {
+          "statement": "将素数按从小到大的顺序记为 $p_0=2<p_1=3<p_2=5<\\cdots$，对每个整数 $n\\ge 0$ 定义间隙 $d_n=p_{n+1}-p_n$。对每个实数 $x>1$，定义 $h(x)$ 为最大的非负整数 $H$，使得对某个非负整数 $n<x$，连续 $H$ 项间隙 $d_n,d_{n+1},\\ldots,d_{n+H-1}$ 两两不同。长度为零时取空段。\n\n是否有\n$$\n\\lim_{x\\to+\\infty}\\frac{h(x)}{\\log x}=0\n$$\n成立？等价地，是否对每个 $\\varepsilon>0$ 都存在实数 $X>1$，使得每个实数 $x\\ge X$ 均满足 $0\\le h(x)/\\log x<\\varepsilon$？",
+          "title": "两两不同的连续素数间隙最长段是否以次对数速度增长？",
+          "value": "命题将埃尔德什所问的极限写成对所有合格间隙段的一致上界。证明可确认该极限，否证则给出任意大的截断位置及长度至少为对数固定正倍数的间隙段。"
+        }
+      }
+    }
+  }
 }
