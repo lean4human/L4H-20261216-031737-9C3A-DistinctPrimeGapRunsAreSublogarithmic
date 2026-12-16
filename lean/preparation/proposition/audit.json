@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "首个差值是 3−2=1，接着是 5−3=2。两者都应进入零始下标的间隙序列。",
+      "clause": "prime_gaps",
+      "conclusion": "后一素数严格大于前一素数，所以自然数减法给出与通常整数差相同的正间隙。",
+      "definitions": "Nat.nth 按自然数的升序枚举满足 Nat.Prime 的元素，依次从 2、3、5 开始。",
+      "dependencies": "对应关系只需 Nat.nth 的升序枚举性质与素数无穷性。计算首尾相减无需额外的素数间距估计。",
+      "hypotheses": "素数有无限多个，因此任意 n 与 n+1 都有实际素数可取，不会用到有限枚举耗尽后的默认值。",
+      "nonvacuity": "欧几里得定理保证可以选取任意大的下标，例如从一个有限素数表的乘积加一得到表外素因子。",
+      "quantifiers": "定义中的 n 遍历所有自然数，每个 n 的后继固定为 n+1，因此取到的是每一对相邻素数。",
+      "scope_and_credit": "Erdős 第 5 节的 d_n 是相邻素数之差。若将同一素数从 1 开始编号，每个起点整体平移一位。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x 为整数时，起点 n=x 被严格排除。x 为正的非整数时，起点 floor(x) 符合截断。",
+      "clause": "starting_index",
+      "conclusion": "取 x=3/2、n=0 和 H=2。首两间隙 1 与 2 不同，起点小于 x，因而合格，尽管 n+H=2 大于 x。",
+      "definitions": "条件将自然数起点 n 精确嵌入实数后与 x 严格比较，截断对象是间隙序列的下标。",
+      "dependencies": "自然数无损嵌入实数。对整数 n，n<x 等价于 n<ceil(x)，所以整数采样保留同一批起点。",
+      "hypotheses": "只有 (n : ℝ) < x 才进入该起点的检验。这个前提无需对 n+H 或末端素数加限制。",
+      "nonvacuity": "对每个 x>1，起点 n=0 都满足条件并允许长度一，因此最终区间始终含有合格起点。",
+      "quantifiers": "Lean 在每个最终足够大的实数 x 内检查所有自然数 n，同一个 x 的上界同时约束这些起点。",
+      "scope_and_credit": "原刊式 (12) 前写的是 some n < x。将首素数的标签加一对应截断 x+1，而 log(x+1)/log x 趋于一。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "H=0 给出空区间，使单射条件自动成立。H=1 给出单元素区间，也自动成立。",
+      "clause": "consecutive_distinct_run",
+      "conclusion": "素数 5、7、11、13 产生间隙 2、4、2。首尾相等使单射失败，即使每对相邻间隙都不同。",
+      "definitions": "自然数半开区间 Set.Ico n (n+H) 包含从 n 到 n+H−1 的连续 H 个下标。",
+      "dependencies": "只需 Set.Ico 的成员条件 n≤i<n+H 和 Set.InjOn 的定义即可检查全段两两不同。",
+      "hypotheses": "若区间内任意两个下标的 gap 值相同，则二者必须相等。这与不同下标具有不同 gap 值等价。",
+      "nonvacuity": "取 n=0、H=2 时，区间含下标 0、1，两间隙分别为 1、2，给出了长度大于一的实际合格段。",
+      "quantifiers": "每个自然数 H 都可作为候选长度。单射条件检验该区间中任取的两个下标。",
+      "scope_and_credit": "Erdős 列出从 d_n 到 d_{n+h(x)−1} 的连续项。固定 Formal Conjectures 的 DistinctGapRun 采用同一半开区间单射。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "合格段可以在起点截断之后结束，故有限性需要逐起点证明。固定 x 的起点有限，再取合格长度集的有限并。",
+      "clause": "longest_run",
+      "conclusion": "若每段长度都不超过给定实数，则取实现 h(x) 的段便约束最大值。反过来，任一合格段的 H≤h(x)，故最大值的界传给每一段。",
+      "definitions": "h(x) 是所有合格长度构成的自然数集合的最大元。固定 x>1 时，每个 H 带有一个实际起点作为见证。",
+      "dependencies": "第 k 个素数为 O(k log k) 只用来验证稿件所定义的 h(x) 的存在性。Lean 用统一上界直接表达等价命题。",
+      "hypotheses": "固定 n 时，H 个互异正整数之和至少为 H(H+1)/2。该和望远镜化为 p_{n+H}−p_n，素数定理给出的 O(H log H) 使合格 H 有界。",
+      "nonvacuity": "对 x>1，n=0 始终见证 H=0 与 H=1。结合长度有界，非空自然数集合必有达到的最大元。",
+      "quantifiers": "固定 x 时，定义中的存在量词收集所有可由某个 n<x 实现的 H。对所有此类 n 和 H 给界就给出了集合的统一上界。",
+      "scope_and_credit": "式 (12) 前以 largest integer 定义 h(x)。固定 Formal Conjectures 第二部分用逐段上界压住该最大值，冻结稿沿用这一路径。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=1 时自然对数为零。把阈值提高到至少 2 可避开零分母，同时保留所有充分大的实数。",
+      "clause": "sublogarithmic_limit",
+      "conclusion": "从稿件的严格界乘以正的 log x 可得 Lean 的非严格上界。反过来对 ε/2 使用 Lean 上界并取最大段，就得到稿件要求的严格界。",
+      "definitions": "实数上的 Filter.atTop 把最终成立展开为存在实数 X 使性质对所有 x≥X 成立。Real.log 是自然对数。",
+      "dependencies": "应用实数尾区间上的量词展开、log x 的正性以及最大值与逐段上界的等价即可核对陈述。",
+      "hypotheses": "阈值可提高到 X>1，因此 log x>0，可以乘除而保持不等号方向。h(x) 非负，故极限的绝对值条件可直接写为比值上界。",
+      "nonvacuity": "实数 atTop 的尾区间无界且非空，每个充分大的 x 都有实际可比较的段。目标取否定时，一个固定正 ε 会在任意高的阈值后出现超界段。",
+      "quantifiers": "每个正实数 ε 都可有自己的阈值 X。在该阈值之后，上界对每个实数 x 以及全部合格段同时成立。",
+      "scope_and_credit": "Erdős 式 (12) 问比值是否趋零。Chojecki 定理 1 给出对数的三分之一次幂下界，除以 log x 后，该下界本身趋零，和两个不同的极限行为都相容。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e678a05ea03ee6732efb8339d1b6b8073813f36b01c0ccdcc0e49c05e8b5ce64",
+  "repository": "lean4human/L4H-20261216-031737-9C3A-DistinctPrimeGapRunsAreSublogarithmic",
+  "reviewer_operation": "site-review-TFPFCQzCgxKBV6ERDzRRQony85Xk2PqFJPlKr5fO1F8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊印刷第 79 页在式 (12) 前写明 h(x) 是某个起点 n<x 开始的连续两两不同间隙段的最大长度，并显示 h(x)/log x→0。第 80 页首句继续引用式 (12)。稿件的双语题面保留以上对象、严格起点截断和零极限。逐段统一界等价于最长段界，最终 log x>0，改用半个 ε 连接非严格界与严格极限条件。Chojecki 定理 1 的三分之一次方对数下界仅覆盖相邻下界问题。",
+  "source_digest": "f3ff99f09e7e35db541b5467e971ffa7bca058af828404a6546fc239a09b75e3",
+  "target_id": "proposition"
+}
